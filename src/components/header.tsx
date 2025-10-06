@@ -1,27 +1,27 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Menu, X, Sparkles } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Menu, X, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [mounted, setMounted] = useState(false)
-  const pathname = usePathname()
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    setMounted(true)
+    setMounted(true);
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
+      setScrolled(window.scrollY > 20);
+    };
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navItems = [
     { href: "/", label: "Trang Chủ", icon: "🏠" },
@@ -30,46 +30,58 @@ export function Header() {
     { href: "/teachings", label: "Giáo Lý", icon: "📚" },
     { href: "/timeline", label: "Lịch Sử", icon: "⏰" },
     { href: "/quiz", label: "Quiz", icon: "🧩" },
-  ]
+    { href: "/about", label: "Về Chúng Tôi", icon: "👥" },
+  ];
 
   return (
     <motion.header
-      className={`sticky top-0 z-50 transition-all duration-500 ${scrolled
-        ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-primary/5"
-        : "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border"
-        }`}
+      className={`sticky top-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-primary/5"
+          : "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border"
+      }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, type: "spring" }}
     >
       {/* Floating Chinese Characters Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden" suppressHydrationWarning={true}>
-        {mounted && ["智", "仁", "礼", "义"].map((char, index) => (
-          <motion.div
-            key={index}
-            className="absolute text-2xl font-bold opacity-5 text-primary"
-            style={{
-              left: `${20 + index * 25}%`,
-              top: "50%",
-            }}
-            animate={{
-              y: [-5, 5, -5],
-              rotate: [0, 2, -2, 0],
-            }}
-            transition={{
-              duration: 4 + index,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            suppressHydrationWarning={true}
-          >
-            {char}
-          </motion.div>
-        ))}
+      <div
+        className="absolute inset-0 pointer-events-none overflow-hidden"
+        suppressHydrationWarning={true}
+      >
+        {mounted &&
+          ["智", "仁", "礼", "义"].map((char, index) => (
+            <motion.div
+              key={index}
+              className="absolute text-2xl font-bold opacity-5 text-primary"
+              style={{
+                left: `${20 + index * 25}%`,
+                top: "50%",
+              }}
+              animate={{
+                y: [-5, 5, -5],
+                rotate: [0, 2, -2, 0],
+              }}
+              transition={{
+                duration: 4 + index,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              suppressHydrationWarning={true}
+            >
+              {char}
+            </motion.div>
+          ))}
       </div>
 
-      <div className="container mx-auto px-4 py-4 relative z-10" suppressHydrationWarning={true}>
-        <div className="flex items-center justify-between" suppressHydrationWarning={true}>
+      <div
+        className="container mx-auto px-4 py-4 relative z-10"
+        suppressHydrationWarning={true}
+      >
+        <div
+          className="flex items-center justify-between"
+          suppressHydrationWarning={true}
+        >
           {/* Enhanced Logo */}
           <motion.div
             whileHover={mounted ? { scale: 1.05 } : {}}
@@ -87,7 +99,10 @@ export function Header() {
           </motion.div>
 
           {/* Enhanced Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-2" suppressHydrationWarning={true}>
+          <nav
+            className="hidden md:flex items-center space-x-2"
+            suppressHydrationWarning={true}
+          >
             {navItems.map((item, index) => (
               <motion.div
                 key={item.href}
@@ -98,13 +113,17 @@ export function Header() {
               >
                 <Link href={item.href}>
                   <motion.div
-                    className={`relative px-4 py-2 rounded-lg transition-all duration-300 ${pathname === item.href
-                      ? "text-primary font-medium bg-primary/10 shadow-sm"
-                      : "text-foreground hover:text-primary hover:bg-primary/5"
-                      }`}
+                    className={`relative px-4 py-2 rounded-lg transition-all duration-300 ${
+                      pathname === item.href
+                        ? "text-primary font-medium bg-primary/10 shadow-sm"
+                        : "text-foreground hover:text-primary hover:bg-primary/5"
+                    }`}
                     whileHover={{
                       scale: 1.05,
-                      backgroundColor: pathname === item.href ? "rgba(59, 130, 246, 0.15)" : "rgba(59, 130, 246, 0.08)"
+                      backgroundColor:
+                        pathname === item.href
+                          ? "rgba(59, 130, 246, 0.15)"
+                          : "rgba(59, 130, 246, 0.08)",
                     }}
                     whileTap={{ scale: 0.95 }}
                   >
@@ -119,7 +138,11 @@ export function Header() {
                         className="absolute inset-0 bg-gradient-to-r from-primary/20 to-blue-500/20 rounded-lg"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 25,
+                        }}
                         suppressHydrationWarning={true}
                       />
                     )}
@@ -130,7 +153,7 @@ export function Header() {
                         className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent rounded-lg opacity-0"
                         whileHover={{
                           opacity: 1,
-                          x: ["-100%", "100%"]
+                          x: ["-100%", "100%"],
                         }}
                         transition={{ duration: 0.6 }}
                         suppressHydrationWarning={true}
@@ -168,7 +191,11 @@ export function Header() {
                   transition={mounted ? { duration: 0.2 } : {}}
                   suppressHydrationWarning={true}
                 >
-                  {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                  {isMenuOpen ? (
+                    <X className="h-5 w-5" />
+                  ) : (
+                    <Menu className="h-5 w-5" />
+                  )}
                 </motion.div>
               </AnimatePresence>
             </Button>
@@ -200,19 +227,21 @@ export function Header() {
                     transition={{ delay: index * 0.1 }}
                     suppressHydrationWarning={true}
                   >
-                    <Link
-                      href={item.href}
-                      onClick={() => setIsMenuOpen(false)}
-                    >
+                    <Link href={item.href} onClick={() => setIsMenuOpen(false)}>
                       <motion.div
-                        className={`flex items-center space-x-3 p-3 rounded-lg transition-all duration-300 ${pathname === item.href
-                          ? "text-primary font-medium bg-primary/10 shadow-sm"
-                          : "text-foreground hover:text-primary hover:bg-primary/5"
-                          }`}
-                        whileHover={mounted ? {
-                          x: 5,
-                          backgroundColor: "rgba(59, 130, 246, 0.08)"
-                        } : {}}
+                        className={`flex items-center space-x-3 p-3 rounded-lg transition-all duration-300 ${
+                          pathname === item.href
+                            ? "text-primary font-medium bg-primary/10 shadow-sm"
+                            : "text-foreground hover:text-primary hover:bg-primary/5"
+                        }`}
+                        whileHover={
+                          mounted
+                            ? {
+                                x: 5,
+                                backgroundColor: "rgba(59, 130, 246, 0.08)",
+                              }
+                            : {}
+                        }
                         whileTap={mounted ? { scale: 0.98 } : {}}
                         suppressHydrationWarning={true}
                       >
@@ -238,5 +267,5 @@ export function Header() {
         </AnimatePresence>
       </div>
     </motion.header>
-  )
+  );
 }

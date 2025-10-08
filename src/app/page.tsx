@@ -5,6 +5,7 @@ import { FallingLeaves } from "@/components/falling-leaves"
 import { EnhancedCardsSection } from "@/components/enhanced-cards-section"
 import { InteractiveTimeline } from "@/components/interactive-timeline"
 import { ParallaxQuotes } from "@/components/parallax-quotes"
+import { PortraitSection } from "@/components/portrait-section"
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Header />
       <main>
         <HeroSection3D />
+        <PortraitSection />
         <EnhancedCardsSection />
         <ParallaxQuotes />
         <InteractiveTimeline />

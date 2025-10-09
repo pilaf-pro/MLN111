@@ -557,7 +557,7 @@ export default function BiographyPage() {
               transition={{ duration: 1 }}
             >
               <Badge className="mb-6 text-xl px-6 py-3 bg-primary/10 text-primary border-primary/30">
-                551 - 479 TCN • 71 năm cuộc đời
+                551 - 479 TCN • 73 năm cuộc đời
               </Badge>
               <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-8 text-balance">
                 Hành Trình Của

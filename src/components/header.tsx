@@ -26,7 +26,7 @@ export function Header() {
     { href: "/biography", label: "Tiểu Sử", icon: "👤" },
     { href: "/philosophy", label: "Triết Học", icon: "🧠" },
     { href: "/teachings", label: "Giáo Lý", icon: "📚" },
-    { href: "/timeline", label: "Lịch Sử", icon: "⏰" },
+    // { href: "/timeline", label: "Lịch Sử", icon: "⏰" },
     { href: "/quiz", label: "Quiz", icon: "🧩" },
     { href: "/about", label: "Về Chúng Tôi", icon: "👥" },
   ];
@@ -34,8 +34,8 @@ export function Header() {
   return (
     <motion.header
       className={`sticky top-0 z-50 transition-all duration-500 ${scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-primary/5"
-          : "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border"
+        ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-primary/5"
+        : "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border"
         }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -94,8 +94,8 @@ export function Header() {
                 <Link href={item.href}>
                   <motion.div
                     className={`relative px-4 py-2 rounded-lg transition-all duration-300 ${pathname === item.href
-                        ? "text-primary font-medium bg-primary/10 shadow-sm"
-                        : "text-foreground hover:text-primary hover:bg-primary/5"
+                      ? "text-primary font-medium bg-primary/10 shadow-sm"
+                      : "text-foreground hover:text-primary hover:bg-primary/5"
                       }`}
                     whileHover={{
                       scale: 1.05,
@@ -196,8 +196,8 @@ export function Header() {
                     <Link href={item.href} onClick={() => setIsMenuOpen(false)}>
                       <motion.div
                         className={`flex items-center space-x-3 p-3 rounded-lg transition-all duration-300 ${pathname === item.href
-                            ? "text-primary font-medium bg-primary/10 shadow-sm"
-                            : "text-foreground hover:text-primary hover:bg-primary/5"
+                          ? "text-primary font-medium bg-primary/10 shadow-sm"
+                          : "text-foreground hover:text-primary hover:bg-primary/5"
                           }`}
                         whileHover={{
                           x: 5,

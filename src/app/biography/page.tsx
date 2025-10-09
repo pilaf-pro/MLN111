@@ -12,93 +12,114 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 // Enhanced Biography Data
 const lifePhases = [
   {
-    phase: "Thời Thơ Ấu",
-    years: "551-534 TCN",
-    age: "0-17 tuổi",
+    phase: "Thời Niên Thiếu",
+    years: "551-530 TCN",
+    age: "0-21 tuổi",
     icon: "👶",
     color: "from-blue-400 to-cyan-500",
     events: [
       {
         year: "551 TCN",
         title: "Ra đời tại Khúc Phụ",
-        description: "Sinh ra trong gia đình quý tộc nghèo khó",
-        details: "Tên Khổng Khâu, tự Trọng Ni. Cha Thúc Lương Hột 70 tuổi, mẹ Nhan thị 18 tuổi.",
+        description: "Sinh ra ở nước Lỗ, năm 22 Lỗ Tương Công",
+        details: "Tên Khổng Khưu, tự Trọng Ni. Cha Thúc Lương Ngột ngoài 70 tuổi, mẹ Nhan Thị (Nhan Trưng Tại) cầu con ở núi Ni Khưu nên đặt tên là Khưu.",
         significance: "Khởi đầu của một cuộc đời phi thường"
       },
       {
-        year: "549 TCN",
+        year: "548 TCN",
         title: "Mồ côi cha",
-        description: "Sống với mẹ trong cảnh nghèo khó",
-        details: "Phải làm nhiều nghề để mưu sinh: gạt thóc, chăn gia súc, giữ kho.",
+        description: "3 tuổi mồ côi cha, sống với mẹ trong cảnh nghèo khó",
+        details: "Lúc thiếu thời nghèo khổ, 20 tuổi làm chức lại giữ kho, 21 tuổi làm chức lại coi việc chăn nuôi.",
         significance: "Trải nghiệm khó khăn tạo nên tính cách kiên cường"
+      },
+      {
+        year: "532 TCN",
+        title: "Thành gia lập nghiệp",
+        description: "19 tuổi lấy vợ, sinh con trai Khổng Lý (tự Bá Ngư)",
+        details: "Được một năm sau khi lấy vợ thì sinh con trai, đặt tên là Khổng Lý, tự là Bá Ngư.",
+        significance: "Bước vào cuộc sống trưởng thành"
       }
     ]
   },
   {
-    phase: "Thời Thanh Niên",
-    years: "534-501 TCN",
-    age: "17-50 tuổi",
+    phase: "Hình Thành Sự Nghiệp",
+    years: "530-516 TCN",
+    age: "22-35 tuổi",
     icon: "🎓",
     color: "from-green-400 to-emerald-500",
     events: [
       {
-        year: "536 TCN",
-        title: "Chí học",
-        description: "15 tuổi chí học - bắt đầu nghiêm túc với học tập",
-        details: "Tự học các kinh điển cổ, nghiên cứu lễ nhạc và văn hóa.",
-        significance: "Nền tảng tri thức cho sự nghiệp sau này"
+        year: "529 TCN",
+        title: "Bắt đầu dạy học",
+        description: "22 tuổi bắt đầu nghề dạy học",
+        details: "Theo sách Thông khảo, năm 22 tuổi Khổng Tử đã bắt đầu dạy học, đề xướng 'Có giáo không loại'.",
+        significance: "Cách mạng giáo dục trong xã hội phong kiến"
       },
       {
-        year: "529 TCN",
-        title: "Mở trường dạy học",
-        description: "22 tuổi bắt đầu nhận đệ tử",
-        details: "Đề xướng 'Có giáo không loại' - giáo dục cho mọi tầng lớp.",
-        significance: "Cách mạng giáo dục trong xã hội phong kiến"
+        year: "516 TCN",
+        title: "Tránh loạn sang Tề",
+        description: "35 tuổi, nước Lỗ có loạn, sang nước Tề",
+        details: "Làm gia thần cho Cao Chiêu Tứ, được tiến dẫn lên Tề Cảnh Công. Trả lời về đạo trị nước: 'Quân quân, thần thần, phụ phụ, tử tử'.",
+        significance: "Lần đầu tiếp xúc với chính trị cấp cao"
       }
     ]
   },
   {
-    phase: "Thời Trung Niên",
-    years: "501-484 TCN",
-    age: "50-67 tuổi",
-    icon: "🏛️",
+    phase: "Biên Soạn Và Chính Trị",
+    years: "515-500 TCN",
+    age: "36-51 tuổi",
+    icon: "📜",
     color: "from-purple-400 to-violet-500",
     events: [
       {
-        year: "501 TCN",
-        title: "Bước vào chính trường",
-        description: "Làm Trung đô tế, sau thăng Tư không và Đại tư khấu",
-        details: "Thực hiện nhiều cải cách tích cực, củng cố quyền lực trung ương.",
-        significance: "Thể hiện lý tưởng chính trị qua thực tiễn"
+        year: "515 TCN",
+        title: "Trở về nước Lỗ",
+        description: "36 tuổi trở về và ở lại 15 năm",
+        details: "Vừa san định Kinh Thi, Kinh Thư, Kinh Lễ, Kinh Nhạc vừa dạy học. Học trò ngày càng đông.",
+        significance: "Hình thành hệ thống Ngũ Kinh, nền tảng Nho học"
       },
       {
-        year: "496 TCN",
-        title: "Chu du các nước",
-        description: "Bắt đầu cuộc hành trình 14 năm",
-        details: "Đi qua Vệ, Trần, Thái, Tống... tìm kiếm cơ hội thực hiện lý tưởng.",
-        significance: "Lan tỏa tư tưởng khắp các nước chư hầu"
+        year: "500 TCN",
+        title: "Giữ chức lớn ở Lỗ",
+        description: "51 tuổi làm quan Tế ở Trung Đô, thăng chức liên tiếp",
+        details: "Lên chức Tư không, Đại tư khấu, rồi Tướng quốc. Thực hiện ba việc lớn: tước bỏ ba cứ điểm, hội minh Giáp Cốc, làm Lỗ thịnh trị.",
+        significance: "Đỉnh cao sự nghiệp chính trị"
       }
     ]
   },
   {
-    phase: "Thời Tuổi Già",
-    years: "484-479 TCN",
-    age: "67-71 tuổi",
-    icon: "📚",
+    phase: "Chu Du Và Cuối Đời",
+    years: "495-479 TCN",
+    age: "56-73 tuổi",
+    icon: "🏛️",
     color: "from-amber-400 to-orange-500",
     events: [
       {
-        year: "484 TCN",
+        year: "495 TCN",
+        title: "Chu du liệt quốc",
+        description: "56 tuổi bỏ nước Lỗ, chu du 14 năm",
+        details: "Chu du Lỗ → Vệ → Trần → Sở → Trần → Vệ → Lỗ. Nhiều lần bị cự tuyệt, lâm nạn ở Trần-Thái nhưng kiên định lý tưởng.",
+        significance: "Lan tỏa tư tưởng khắp các nước chư hầu"
+      },
+      {
+        year: "483 TCN",
         title: "Trở về cố hương",
-        description: "Kết thúc chu du, về Lỗ viết sách và dạy học",
-        details: "Biên soạn Ngũ Kinh, tổng kết tư tưởng và truyền đạt cho đệ tử.",
-        significance: "Hoàn thiện hệ thống tư tưởng Nho giáo"
+        description: "68 tuổi được rước về nhưng không làm quan",
+        details: "Học trò Nhiễm Hữu đại thắng nước Tề, Quý thị rước Khổng Tử về nhưng ông không muốn làm quan.",
+        significance: "Tập trung hoàn toàn cho việc truyền đạo"
+      },
+      {
+        year: "481 TCN",
+        title: "Biên soạn Xuân Thu",
+        description: "71 tuổi bắt đầu làm Kinh Xuân Thu",
+        details: "Nhân việc Lỗ Ai Công đi săn bắt được kỳ lân, bắt đầu biên soạn Kinh Xuân Thu.",
+        significance: "Hoàn thành tác phẩm cuối cùng"
       },
       {
         year: "479 TCN",
         title: "Qua đời",
-        description: "Về cõi vĩnh hằng, để lại di sản vô giá",
-        details: "71 tuổi, tâm nguyện chưa thành nhưng để lại nền tảng văn hóa bất hủ.",
+        description: "Về cõi vĩnh hằng ở tuổi 73",
+        details: "Năm 16 Lỗ Ai Công, năm 41 Chu Kính Vương, thọ 73 tuổi. Để lại di sản văn hóa bất hủ.",
         significance: "Khởi đầu của ảnh hưởng vĩnh viễn đến nhân loại"
       }
     ]
@@ -137,20 +158,20 @@ const majorWorks = [
     quote: "Không học Kinh Lễ thì không biết đi đứng ở đời"
   },
   {
-    title: "Kinh Dịch (易經)",
-    subtitle: "Triết học vũ trụ",
-    description: "Tư tưởng triết học về âm dương và bát quái",
-    content: "Khổng Tử đã giảng giải và bình luận về Chu Dịch, tạo nên các bài Thoán truyện và Hào truyện.",
-    icon: "☯️",
+    title: "Kinh Nhạc (樂經)",
+    subtitle: "Âm nhạc giáo dục",
+    description: "Hệ thống âm nhạc cho giáo dục đạo đức",
+    content: "Khổng Tử san định Kinh Nhạc cùng với các kinh khác, coi trọng âm nhạc trong việc giáo dục tình cảm và đạo đức.",
+    icon: "🎵",
     color: "from-green-400 to-emerald-500",
-    significance: "Hiểu biết về quy luật vũ trụ và đời sống",
-    quote: "Cả đời nghiên cứu Kinh Dịch để hiểu đạo trời đất"
+    significance: "Giáo dục tình cảm và đạo đức qua âm nhạc",
+    quote: "Nhạc để điều hòa tâm hồn và xã hội"
   },
   {
     title: "Kinh Xuân Thu (春秋)",
     subtitle: "Biên niên sử",
     description: "Lịch sử nước Lỗ với góc nhìn đạo đức",
-    content: "Không chỉ ghi chép sự kiện mà còn đưa ra các lời bình luận có tính giáo dục đạo đức cho các nhà lãnh đạo.",
+    content: "Được biên soạn trong hai năm cuối đời (71-73 tuổi), không chỉ ghi chép sự kiện mà còn đưa ra các lời bình luận có tính giáo dục đạo đức.",
     icon: "📖",
     color: "from-amber-400 to-orange-500",
     significance: "Kết hợp sử học với giáo dục đạo đức",
